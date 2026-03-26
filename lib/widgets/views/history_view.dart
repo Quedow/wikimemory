@@ -1,0 +1,45 @@
+import "package:flutter/material.dart";
+import "package:wikimemory/core/functions.dart";
+import "package:wikimemory/core/translator.dart";
+import "package:wikimemory/models/article.dart";
+
+class HistoryView extends StatelessWidget {
+  final List<Article> articles;
+  final bool isVisible;
+
+  const HistoryView({super.key, required this.articles, required this.isVisible});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isVisible) {
+      return Text(tr("history.hidden"), style: const TextStyle(height: 1.5));
+    }
+
+    if (articles.isEmpty) {
+      return Text(tr("history.empty"), style: const TextStyle(height: 1.5));
+    }
+
+    DateTime now = DateTime.now();
+    return ListView.separated(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: articles.length,
+      separatorBuilder: (_, _) => const Divider(height: 1),
+      itemBuilder: (BuildContext context, int index) {
+        final Article article = articles[index];
+        final bool isToday = isAtSameMomentAs(article.dateKey, now);
+
+        return ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: CircleAvatar(
+            backgroundColor: isToday ? const Color(0xFF154360) : const Color(0xFFEDE6D9),
+            foregroundColor: isToday ? Colors.white : const Color(0xFF154360),
+            child: Text(article.dateKey.day.toString(), style: const TextStyle(fontWeight: FontWeight.w700)),
+          ),
+          title: Text(article.title, style: const TextStyle(fontWeight: FontWeight.w600)),
+          subtitle: Text(formateDate(article.dateKey), style: const TextStyle(height: 1.4)),
+          trailing: isToday ? const Icon(Icons.today_rounded) : null,
+        );    
+    });
+  }
+}
