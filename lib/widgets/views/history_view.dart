@@ -6,8 +6,9 @@ import "package:wikimemory/models/article.dart";
 class HistoryView extends StatelessWidget {
   final List<Article> articles;
   final bool isVisible;
+  final void Function(String url) onPressed;
 
-  const HistoryView({super.key, required this.articles, required this.isVisible});
+  const HistoryView({super.key, required this.articles, required this.isVisible, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +39,9 @@ class HistoryView extends StatelessWidget {
           ),
           title: Text(article.title, style: const TextStyle(fontWeight: FontWeight.w600)),
           subtitle: Text(formateDate(article.dateKey), style: const TextStyle(height: 1.4)),
-          trailing: isToday ? const Icon(Icons.today_rounded) : null,
+          trailing: article.articleUrl.isNotEmpty
+            ? IconButton(onPressed: () => onPressed(article.articleUrl), icon: const Icon(Icons.open_in_new), visualDensity: VisualDensity.compact, style: IconButton.styleFrom(shape: const CircleBorder()))
+            : null,
         );    
     });
   }

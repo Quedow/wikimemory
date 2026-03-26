@@ -43,7 +43,7 @@
     "answerHint": "Saisis le titre exact de l'article",
     "check": "Verifier",
     "reveal": "Voir la reponse",
-    "other": "Autre article",
+    "other": "Suivant",
     "answerTitle": "Titre: {title}",
     "questionDate": "Article du {date}"
   },

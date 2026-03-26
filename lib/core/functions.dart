@@ -2,7 +2,7 @@ import "dart:io";
 
 import "package:intl/intl.dart";
 
-final DateFormat _dateFormatter = DateFormat.yMMMMd(Platform.localeName).add_jm();
+final DateFormat _dateFormatter = DateFormat.yMMMMd(Platform.localeName);
 final DateFormat _dateKeyFormatter = DateFormat("yyyy-MM-d");
 
 String formateDate(DateTime date) {

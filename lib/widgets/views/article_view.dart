@@ -1,5 +1,4 @@
 import "package:flutter/material.dart";
-import "package:url_launcher/url_launcher.dart";
 import "package:wikimemory/core/translator.dart";
 import "package:wikimemory/core/functions.dart";
 import "package:wikimemory/models/article.dart";
@@ -7,8 +6,9 @@ import "package:wikimemory/widgets/components/pill.dart";
 
 class ArticleView extends StatelessWidget {
   final Article? article;
+  final void Function(String url) onPressed;
 
-  const ArticleView({super.key, required this.article});
+  const ArticleView({super.key, required this.article, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -49,21 +49,11 @@ class ArticleView extends StatelessWidget {
         Text(currentArticle.extract, style: const TextStyle(fontSize: 16, height: 1.55)),
         if (currentArticle.articleUrl.isNotEmpty)
           FilledButton.tonalIcon(
-            onPressed: () => _openArticle(context, currentArticle.articleUrl),
+            onPressed: () => onPressed(currentArticle.articleUrl),
             icon: const Icon(Icons.open_in_new),
             label: Text(tr("today.open")),
           ),
       ],
     );
-  }
-
-  Future<void> _openArticle(BuildContext context, String url) async {
-    final Uri uri = Uri.parse(url);
-    try {
-      await launchUrl(uri, mode: LaunchMode.platformDefault);
-    } catch (_) {
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr("home.openArticleError"))));
-    }
   }
 }

@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
 import "package:file_picker/file_picker.dart";
+import "package:url_launcher/url_launcher.dart";
 import "package:wikimemory/core/translator.dart";
 import "package:wikimemory/core/functions.dart";
 import "package:wikimemory/core/article_repository.dart";
@@ -25,7 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Article> _articles = const <Article>[];
   Article? _dailyArticle;
   Article? _quizArticle;
-  final List<DateTime> _excludes = [];
+  final List<DateTime> _excludes = <DateTime>[];
   String? _errorMessage;
   String? _quizFeedback;
   bool _showQuizAnswer = false;
@@ -101,9 +102,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final Article? quizArticle = _quizArticle;
     final String answer = _answerController.text.trim();
 
-    if (quizArticle == null || answer.isEmpty) {
-      return;
-    }
+    if (quizArticle == null || answer.isEmpty) return;
 
     final bool isCorrect = answer.toLowerCase().trim() == quizArticle.title.toLowerCase().trim();
 
@@ -118,6 +117,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _revealAnswer() {
+    final Article? quizArticle = _quizArticle;
+
+    if (quizArticle == null) return;
+
+    _excludes.add(quizArticle.dateKey);
     setState(() {
       _showQuizAnswer = true;
       _quizFeedback ??= tr("quiz.revealed");
@@ -190,9 +194,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       if (_errorMessage != null)
                         NetworkCard(error: _errorMessage!),
                       TitleView(articleCount: _articles.length,),
-                      CustomCard(title: tr("home.todaySectionTitle"), child: ArticleView(article: _dailyArticle)),
+                      CustomCard(title: tr("home.todaySectionTitle"), child: ArticleView(article: _dailyArticle, onPressed: _openArticle)),
                       CustomCard(
-                        title: tr("home.quizSectionTitle"),
+                        title: tr("home.quizSectionTitle") + "${_articles.length-_articles.indexOf(_quizArticle!)}/${_articles.length}", // Bug here
                         child: QuizView(
                           article: _quizArticle,
                           controller: _answerController,
@@ -210,7 +214,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           icon: Icon(_isHistoryVisible ? Icons.visibility_off_outlined : Icons.visibility_outlined),
                           label: Text(_isHistoryVisible ? tr("home.hide") : tr("home.show")),
                         ),
-                        child: HistoryView(articles: _articles, isVisible: _isHistoryVisible),
+                        child: HistoryView(articles: _articles, isVisible: _isHistoryVisible, onPressed: _openArticle),
                       ),
                     ],
                   ),
@@ -219,6 +223,16 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _openArticle(String url) async {
+    final Uri uri = Uri.parse(url);
+    try {
+      await launchUrl(uri, mode: LaunchMode.platformDefault);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr("home.openArticleError"))));
+    }
   }
 
   Future<void> _importArticles() async {

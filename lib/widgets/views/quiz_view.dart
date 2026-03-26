@@ -41,17 +41,16 @@ class QuizView extends StatelessWidget {
           runSpacing: 12,
           children: <Widget>[
             FilledButton(onPressed: onCheck, child: Text(tr("quiz.check"))),
-            OutlinedButton(onPressed: onReveal, child: Text(tr("quiz.reveal"))),
-            TextButton(onPressed: onNext, child: Text(tr("quiz.other"))),
+            if (!showAnswer)
+              OutlinedButton(onPressed: onReveal, child: Text(tr("quiz.reveal"))),
+            if (showAnswer)
+              TextButton(onPressed: onNext, child: Text(tr("quiz.other"))),
           ],
         ),
         if (feedback != null)
           Text(feedback!, style: TextStyle(color: feedbackColor, fontWeight: FontWeight.w700)),
         if (showAnswer)
-          Text(
-            tr("quiz.answerTitle", params: <String, String>{"title": quizArticle.title}),
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-          ),
+          Text(quizArticle.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
       ],
     );
   }

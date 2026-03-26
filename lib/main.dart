@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
+import "package:flutter_localizations/flutter_localizations.dart";
 import "package:wikimemory/core/translator.dart";
 import "package:wikimemory/screens/home_screen.dart";
 import "package:wikimemory/style/theme.dart";
@@ -22,6 +23,7 @@ class MyApp extends StatelessWidget {
       title: tr("app.title"),
       theme: Styles.themeData,
       home: const HomeScreen(),
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
     );
   }
 }
