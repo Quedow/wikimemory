@@ -36,7 +36,7 @@
     "history_empty": "Aucun article sauvegardé pour le moment.",
 
     "repository_status_error": "Wikipedia a renvoyé {0}.",
-    "repository_fetch_error": "Impossible de récupérer un article Wikipedia. Dernière erreur: {0}.",
+    "repository_fetch_error": "Impossible de récupérer un article Wikipedia : {0}",
 
     "transfer_import_title": "Importer",
     "transfer_import_content": "Importer une sauvegarde pour reprendre votre progression.",
@@ -45,8 +45,10 @@
         "1 article importé.",
         "{0} articles importés."
     ],
+    "transfer_import_failed": "Échec de l'import des articles.", 
     "transfer_export_title": "Exporter",
     "transfer_export_content": "Exporter tous les articles sauvegardés.",
-    "transfer_export_succeed": "Articles exportés avec succès."
+    "transfer_export_succeed": "Articles exportés avec succès.",
+    "transfer_export_failed": "Échec de l'export des articles."
 
 }

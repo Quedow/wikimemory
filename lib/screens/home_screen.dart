@@ -25,12 +25,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
   List<Article> _articles = const <Article>[];
   Article? _dailyArticle;
+ 
   Article? _quizArticle;
-  final List<DateTime> _excludes = <DateTime>[];
-  String? _errorMessage;
+  final Set<DateTime> _quizExcludes = <DateTime>{};
   String? _quizFeedback;
   bool _showQuizAnswer = false;
+
   bool _isHistoryVisible = false;
+
+  String? _errorMessage;
   bool _isLoading = true;
 
   @override
@@ -90,7 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Article? _pickQuizArticle() {
     final DateTime today = DateTime.now();
     final List<Article> candidates = _articles
-      .where((Article article) => !isAtSameMomentAs(article.dateKey, today) && !_excludes.contains(article.dateKey))
+      .where((Article article) => !isAtSameMomentAs(article.dateKey, today) && !_quizExcludes.contains(article.dateKey))
       .toList();
 
     if (candidates.isEmpty) return null;
@@ -104,10 +107,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
     if (quizArticle == null || answer.isEmpty) return;
 
-    final bool isCorrect = answer.toLowerCase().trim() == quizArticle.title.toLowerCase().trim();
+    final bool isCorrect = normalize(answer) == normalize(quizArticle.title);
 
     if (isCorrect) {
-      _excludes.add(quizArticle.dateKey);
+      _quizExcludes.add(quizArticle.dateKey);
     }
 
     setState(() {
@@ -121,7 +124,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     if (quizArticle == null) return;
 
-    _excludes.add(quizArticle.dateKey);
+    _quizExcludes.add(quizArticle.dateKey);
     setState(() {
       _showQuizAnswer = true;
       _quizFeedback ??= "quiz_abandon".t();
@@ -135,39 +138,6 @@ class _HomeScreenState extends State<HomeScreen> {
       _showQuizAnswer = false;
       _answerController.clear();
     });
-  }
-
-  Future<void> _showTransferSheet() async {
-    await showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (BuildContext sheetContext) {
-        return SafeArea(
-          child: Wrap(
-            children: <Widget>[
-              ListTile(
-                leading: const Icon(Icons.upload_outlined),
-                title: Text("transfer_import_title".t()),
-                subtitle: Text("transfer_import_content".t()),
-                onTap: () {
-                  Navigator.of(sheetContext).pop();
-                  _importArticles();
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.download_outlined),
-                title: Text("transfer_export_title".t()),
-                subtitle: Text("transfer_export_content".t()),
-                onTap: () {
-                  Navigator.of(sheetContext).pop();
-                  _exportArticles();
-                },
-              ),
-            ],
-          ),
-        );
-      },
-    );
   }
 
   @override
@@ -197,7 +167,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       CustomCard(title: "daily_title".t(), child: ArticleView(article: _dailyArticle, onPressed: _openArticle)),
                       CustomCard(
                         title: "quiz_title".t(),
-                        trailing: Text("${_excludes.length}/${_articles.length-1}"),
+                        trailing: Text("${_quizExcludes.length}/${_articles.length - 1}"),
                         child: QuizView(
                           article: _quizArticle,
                           controller: _answerController,
@@ -236,37 +206,68 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  Future<void> _showTransferSheet() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (BuildContext sheetContext) {
+        return SafeArea(
+          child: Wrap(
+            children: <Widget>[
+              ListTile(
+                leading: const Icon(Icons.upload_outlined),
+                title: Text("transfer_import_title".t()),
+                subtitle: Text("transfer_import_content".t()),
+                onTap: () {
+                  Navigator.of(sheetContext).pop();
+                  _importArticles();
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.download_outlined),
+                title: Text("transfer_export_title".t()),
+                subtitle: Text("transfer_export_content".t()),
+                onTap: () {
+                  Navigator.of(sheetContext).pop();
+                  _exportArticles();
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   Future<void> _importArticles() async {
     final String? path = (await FilePicker.platform.pickFiles(
       allowMultiple: false,
       type: FileType.custom,
       allowedExtensions: <String>["json"],
     ))?.paths.first;
+
     if (path == null) return;
     try {
-      final List<Article> result = await _repository.importArticles(path);
-      _applyArticles(result);
+      final List<Article> articles = await _repository.importArticles(path);
+      _applyArticles(articles);
       if (!mounted) return; 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("transfer_import_succeed".t(<int>[result.length], result.length)),
-        ),
-      );
-    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("transfer_import_succeed".t(<int>[articles.length], articles.length))));
+    } catch (_) {
      if (!mounted) return; 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(e.toString()),
-        ),
-      );
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("transfer_import_failed".t())));
     }
   }
 
   Future<void> _exportArticles() async {
     final String? path = await FilePicker.platform.getDirectoryPath();
     if (path == null) return;
-    await _repository.exportArticles(path);
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("transfer_export_succeed".t())));
+    try {
+      await _repository.exportArticles(path);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("transfer_export_succeed".t())));
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("transfer_export_failed".t())));
+    }
   }
 }

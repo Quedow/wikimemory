@@ -5,19 +5,15 @@ import "package:intl/intl.dart";
 final DateFormat _dateFormatter = DateFormat.yMMMMd(Platform.localeName);
 final DateFormat _dateKeyFormatter = DateFormat("yyyy-MM-d");
 
-String formateDate(DateTime date) {
-  return _dateFormatter.format(date);
-}
+String formateDate(DateTime date) => _dateFormatter.format(date);
 
-String formateDateKey(DateTime date) {
-  return _dateKeyFormatter.format(date);
-}
+String formateDateKey(DateTime date) => _dateKeyFormatter.format(date);
 
-bool isAtSameMomentAs(DateTime left, DateTime right) {
-  return left.year == right.year && left.month == right.month && left.day == right.day;
-}
+bool isAtSameMomentAs(DateTime left, DateTime right) => left.year == right.year && left.month == right.month && left.day == right.day;
 
-String normalizeTitle(String value) {
+DateTime dateOnly(DateTime date) => DateTime(date.year, date.month, date.day);
+
+String normalize(String value) {
   String normalized = value.toLowerCase().trim();
   const Map<String, String> replacements = <String, String>{
     "\u00E0": "a",

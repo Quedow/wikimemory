@@ -11,7 +11,7 @@ const String articlesKey = "SAVED_ARTICLES";
 
 class ArticleRepository {
   static const int _maxAttempts = 3;
-  static final Uri _randomArticleUri = Uri.parse("https://fr.wikipedia.org/api/rest_v1/page/random/summary");
+  static final Uri _baseUri = Uri.parse("https://fr.wikipedia.org/api/rest_v1/page/random/summary");
 
   Future<List<Article>> loadArticles() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -27,7 +27,7 @@ class ArticleRepository {
           .map(Article.fromJson)
           .toList();
 
-      return _sortByDateDesc(articles);
+      return articles;
     } catch (_) {
       return const <Article>[];
     }
@@ -36,36 +36,34 @@ class ArticleRepository {
   Future<List<Article>> syncArticles() async {
     final List<Article> articles = await loadArticles();
 
-    final Set<String> existingKeys = <String>{for (final Article article in articles) formateDateKey(article.dateKey)};
-    final DateTime today = _dateOnly(DateTime.now());
+    final Set<DateTime> keys = <DateTime>{for (final Article article in articles) dateOnly(article.dateKey)};
+    final DateTime today = dateOnly(DateTime.now());
 
-    final DateTime? latestDate = articles.isEmpty ? null : _dateOnly(articles.first.dateKey);
-    DateTime cursor = latestDate ?? today;
+    final DateTime? latestDate = articles.isEmpty ? null : dateOnly(articles.first.dateKey);
+    DateTime target = latestDate ?? today;
     if (latestDate != null) {
-      cursor = latestDate.add(const Duration(days: 1));
+      target = latestDate.add(const Duration(days: 1));
     }
 
     final List<Article> updated = <Article>[...articles];
-    while (!cursor.isAfter(today)) {
-      final String key = formateDateKey(cursor);
+    while (!target.isAfter(today)) {
+      final DateTime key = dateOnly(target);
 
-      if (!existingKeys.contains(key)) {
-        updated.add(await _fetchRandomArticle(cursor));
-        existingKeys.add(key);
+      if (!keys.contains(key)) {
+        updated.add(await _fetchRandomArticle(target));
+        keys.add(key);
       }
-      cursor = cursor.add(const Duration(days: 1));
+      target = target.add(const Duration(days: 1));
     }
-    final List<Article> sorted = _sortByDateDesc(updated);
-    await _saveArticles(sorted);
-    return sorted;
+    return _saveArticles(updated);
   }
 
   Future<Article> _fetchRandomArticle(DateTime dateKey) async {
-    Object? lastError;
+    Object? error;
     for (int attempt = 1; attempt <= _maxAttempts; attempt++) {
       try {
         final http.Response response = await http.get(
-          _randomArticleUri,
+          _baseUri,
           headers: const <String, String>{
             "accept": "application/json",
             "user-agent": "WikiMemory/1.0 (Flutter app)",
@@ -90,27 +88,27 @@ class ArticleRepository {
         final Map<String, dynamic>? desktop = contentUrls?["desktop"] as Map<String, dynamic>?;
 
         return Article(
-          dateKey: _dateOnly(dateKey),
+          dateKey: dateOnly(dateKey),
           title: title,
           description: description,
           extract: extract,
           imageUrl: (thumbnail?["source"] as String? ?? "").trim(),
           articleUrl: (desktop?["page"] as String? ?? "").trim(),
         );
-      } catch (error) {
-        lastError = error;
+      } catch (e) {
+        error = e;
       }
     }
-    throw Exception("repository_fetch_error".t(<String>[lastError.toString()]));
+    throw Exception("repository_fetch_error".t(<String>[error.toString()]));
   }
 
-  Future<void> _saveArticles(List<Article> articles) async {
+  Future<List<Article>> _saveArticles(List<Article> articles) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final String encoded = jsonEncode(articles.map((Article article) => article.toJson()).toList());
+    final List<Article> sorted = _sortByDateDesc(articles);
+    final String encoded = jsonEncode(sorted.map((Article article) => article.toJson()).toList());
     await prefs.setString(articlesKey, encoded);
+    return sorted;
   }
-
-  DateTime _dateOnly(DateTime value) => DateTime(value.year, value.month, value.day);
 
   List<Article> _sortByDateDesc(List<Article> articles) {
     final List<Article> result = <Article>[...articles];
@@ -143,9 +141,6 @@ class ArticleRepository {
         .map(Article.fromJson)
         .toList();
 
-    final List<Article> sorted = _sortByDateDesc(imported);
-
-    await _saveArticles(sorted);
-    return sorted;
+    return _saveArticles(imported);
   }
 }
