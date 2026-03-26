@@ -22,16 +22,16 @@ class TitleView extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(color: const Color(0x24FFFFFF), borderRadius: BorderRadius.circular(999)),
             child: Text(
-              articleCount <= 1 ? "hero_startLabel".t() : "hero_countLabel".t(<Object>[articleCount]),
+              "home_article_count".t(<int>[articleCount], articleCount),
               style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
             ),
           ),
           Text(
-            "hero_headline".t(),
+            "home_title".t(),
             style: const TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w700, height: 1.15),
           ),
           Text(
-            articleCount > 1 ? "hero_withHistory".t() : "hero_withoutHistory".t(),
+            articleCount > 1 ? "home_with_history".t() : "home_without_history".t(),
             style: const TextStyle(color: Color(0xDBFFFFFF), fontSize: 15, height: 1.45),
           ),
         ],
