@@ -1,0 +1,46 @@
+{
+  "app_title": "WikiMemory",
+
+  "hero_startLabel": "Demarrage",
+  "hero_countLabel": "{0} articles enregistres",
+  "hero_headline": "Un article Wikipedia par jour. Le lendemain, il faut s'en souvenir.",
+  "hero_withHistory": "Le quiz pioche dans les jours precedents sauvegardes sur l'appareil.",
+  "hero_withoutHistory": "Le quiz se debloque automatiquement des que l'historique contient au moins un jour precedent.",
+
+  "home_todaySectionTitle": "Article du jour",
+  "home_refresh": "Verifier",
+  "home_quizSectionTitle": "Quiz memoire",
+  "home_historySectionTitle": "Historique sauvegarde",
+  "home_hide": "Masquer",
+  "home_show": "Afficher",
+  "home_openArticleError": "Impossible d'ouvrir le lien de l'article.",
+  "home_networkError": "Impossible de contacter Wikipedia. Les donnees locales restent disponibles.",
+
+  "transfer_importTitle": "Importer une liste JSON",
+  "transfer_importSubtitle": "Colle un tableau JSON d articles a fusionner.",
+  "transfer_exportTitle": "Exporter la liste JSON",
+  "transfer_exportSubtitle": "Affiche et copie tous les articles sauvegardes.",
+  "transfer_close": "Fermer",
+  "transfer_copied": "JSON copie dans le presse-papiers.",
+  "transfer_importedCount": "{0} article(s) importe(s).",
+
+  "quiz_exact": "Titre exact.",
+  "quiz_incorrect": "Titre incorrect. Tu peux reessayer ou afficher la reponse.",
+  "quiz_revealed": "Reponse affichee.",
+  "quiz_emptyState": "Pas encore de question: il faut au moins deux jours d'articles enregistres.",
+  "quiz_answerLabel": "Quel etait le titre ?",
+  "quiz_answerHint": "Saisis le titre exact de l'article",
+  "quiz_check": "Verifier",
+  "quiz_reveal": "Voir la reponse",
+  "quiz_other": "Suivant",
+  "quiz_questionDate": "Article du {date}",
+
+  "history_hidden": "Historique masque. Utilise le bouton pour l afficher.",
+  "history_empty": "Aucun article sauvegarde pour le moment.",
+
+  "today_empty": "Aucun article disponible pour aujourd'hui.",
+  "today_open": "Ouvrir l'article",
+
+  "repository_wikipediaStatus": "Wikipedia a renvoye {status}.",
+  "repository_wikipediaFetch": "Impossible de recuperer un article Wikipedia. Derniere erreur: {error}."
+}

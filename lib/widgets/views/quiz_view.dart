@@ -20,7 +20,7 @@ class QuizView extends StatelessWidget {
     final Article? quizArticle = article;
 
     if (quizArticle == null) {
-      return Text(tr("quiz.emptyState"), style: const TextStyle(height: 1.5));
+      return Text("quiz_emptyState".t(), style: const TextStyle(height: 1.5));
     }
 
     final Color feedbackColor = showAnswer ? const Color(0xFF0F766E) : const Color(0xFF9A3412);
@@ -29,22 +29,22 @@ class QuizView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 15,
       children: <Widget>[
-        Pill(label: tr("quiz.questionDate", params: <String, String>{"date": formateDate(quizArticle.dateKey)})),
+        Pill(label: "quiz_questionDate".t(<String>[formateDate(quizArticle.dateKey)])),
         TextField(
           controller: controller,
           textInputAction: TextInputAction.done,
           onSubmitted: (_) => onCheck(),
-          decoration: InputDecoration(labelText: tr("quiz.answerLabel"), hintText: tr("quiz.answerHint")),
+          decoration: InputDecoration(labelText: "quiz_answerLabel".t(), hintText: "quiz_answerHint"),
         ),
         Wrap(
           spacing: 12,
           runSpacing: 12,
           children: <Widget>[
-            FilledButton(onPressed: onCheck, child: Text(tr("quiz.check"))),
+            FilledButton(onPressed: onCheck, child: Text("quiz_check".t())),
             if (!showAnswer)
-              OutlinedButton(onPressed: onReveal, child: Text(tr("quiz.reveal"))),
+              OutlinedButton(onPressed: onReveal, child: Text("quiz_reveal".t())),
             if (showAnswer)
-              TextButton(onPressed: onNext, child: Text(tr("quiz.other"))),
+              TextButton(onPressed: onNext, child: Text("quiz_other".t())),
           ],
         ),
         if (feedback != null)

@@ -73,7 +73,7 @@ class ArticleRepository {
         );
 
         if (response.statusCode != 200) {
-          throw Exception(tr("repository.wikipediaStatus", params: <String, String>{"status": response.statusCode.toString()}));
+          throw Exception("repository_wikipediaStatus".t(<int>[response.statusCode]));
         }
 
         final Map<String, dynamic> data = jsonDecode(response.body) as Map<String, dynamic>;
@@ -101,7 +101,7 @@ class ArticleRepository {
         lastError = error;
       }
     }
-    throw Exception(tr("repository.wikipediaFetch", params: <String, String>{"error": lastError.toString()}));
+    throw Exception("repository_wikipediaFetch".t(<String>[lastError.toString()]));
   }
 
   Future<void> _saveArticles(List<Article> articles) async {

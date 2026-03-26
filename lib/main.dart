@@ -9,7 +9,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
-  await Translator.instance.load();
+  await Translator.load();
   runApp(const MyApp());
 }
 
@@ -20,7 +20,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: tr("app.title"),
+      title: "app_title".t(),
       theme: Styles.themeData,
       home: const HomeScreen(),
       localizationsDelegates: GlobalMaterialLocalizations.delegates,

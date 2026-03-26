@@ -56,7 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _applyArticles(articles);
     } catch (_) {
       final List<Article> cachedArticles = await _repository.loadArticles();
-      _applyArticles(cachedArticles, errorMessage: tr("home.networkError"));
+      _applyArticles(cachedArticles, errorMessage: "home_networkError".t());
     } finally {
       setState(() => _isLoading = false);
     }
@@ -111,7 +111,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     setState(() {
-      _quizFeedback = isCorrect ? tr("quiz.exact") : tr("quiz.incorrect");
+      _quizFeedback = isCorrect ? "quiz_exact".t() : "quiz_incorrect".t();
       _showQuizAnswer = isCorrect;
     });
   }
@@ -124,7 +124,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _excludes.add(quizArticle.dateKey);
     setState(() {
       _showQuizAnswer = true;
-      _quizFeedback ??= tr("quiz.revealed");
+      _quizFeedback ??= "quiz_revealed".t();
     });
   }
 
@@ -147,8 +147,8 @@ class _HomeScreenState extends State<HomeScreen> {
             children: <Widget>[
               ListTile(
                 leading: const Icon(Icons.upload_file_outlined),
-                title: Text(tr("transfer.importTitle")),
-                subtitle: Text(tr("transfer.importSubtitle")),
+                title: Text("transfer_importTitle".t()),
+                subtitle: Text("transfer_importSubtitle".t()),
                 onTap: () {
                   Navigator.of(sheetContext).pop();
                   _importArticles();
@@ -156,8 +156,8 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               ListTile(
                 leading: const Icon(Icons.download_outlined),
-                title: Text(tr("transfer.exportTitle")),
-                subtitle: Text(tr("transfer.exportSubtitle")),
+                title: Text("transfer_exportTitle".t()),
+                subtitle: Text("transfer_exportSubtitle".t()),
                 onTap: () {
                   Navigator.of(sheetContext).pop();
                   _exportArticles();
@@ -174,9 +174,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(tr("app.title")),
+        title: Text("app_title".t()),
         actions: <Widget>[
-          IconButton(onPressed: _showTransferSheet, icon: const Icon(Icons.import_export), tooltip: tr("app.transferTooltip")),
+          IconButton(onPressed: _showTransferSheet, icon: const Icon(Icons.import_export)),
         ],
       ),
       body: SafeArea(
@@ -194,9 +194,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       if (_errorMessage != null)
                         NetworkCard(error: _errorMessage!),
                       TitleView(articleCount: _articles.length,),
-                      CustomCard(title: tr("home.todaySectionTitle"), child: ArticleView(article: _dailyArticle, onPressed: _openArticle)),
+                      CustomCard(title: "home_todaySectionTitle".t(), child: ArticleView(article: _dailyArticle, onPressed: _openArticle)),
                       CustomCard(
-                        title: tr("home.quizSectionTitle") + "${_articles.length-_articles.indexOf(_quizArticle!)}/${_articles.length}", // Bug here
+                        title: "home_quizSectionTitle".t(),
+                        trailing: Text("${_excludes.length}/${_articles.length-1}"),
                         child: QuizView(
                           article: _quizArticle,
                           controller: _answerController,
@@ -208,11 +209,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       CustomCard(
-                        title: tr("home.historySectionTitle"),
+                        title: "home_historySectionTitle".t(),
                         trailing: TextButton.icon(
                           onPressed: () => setState(() => _isHistoryVisible = !_isHistoryVisible),
                           icon: Icon(_isHistoryVisible ? Icons.visibility_off_outlined : Icons.visibility_outlined),
-                          label: Text(_isHistoryVisible ? tr("home.hide") : tr("home.show")),
+                          label: Text(_isHistoryVisible ? "home_hide".t() : "home_show".t()),
                         ),
                         child: HistoryView(articles: _articles, isVisible: _isHistoryVisible, onPressed: _openArticle),
                       ),
@@ -231,7 +232,7 @@ class _HomeScreenState extends State<HomeScreen> {
       await launchUrl(uri, mode: LaunchMode.platformDefault);
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr("home.openArticleError"))));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("home_openArticleError".t())));
     }
   }
 
@@ -248,7 +249,7 @@ class _HomeScreenState extends State<HomeScreen> {
       if (!mounted) return; 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(tr("transfer.importedCount", params: <String, String>{ "count": result.length.toString()})),
+          content: Text("transfer_importedCount".t(<int>[result.length])),
         ),
       );
     } catch (e) {
@@ -266,6 +267,6 @@ class _HomeScreenState extends State<HomeScreen> {
     if (path == null) return;
     await _repository.exportArticles(path);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr("transfer.copied"))));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("transfer_copied".t())));
   }
 }

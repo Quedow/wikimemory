@@ -13,11 +13,11 @@ class HistoryView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!isVisible) {
-      return Text(tr("history.hidden"), style: const TextStyle(height: 1.5));
+      return Text("history_hidden".t(), style: const TextStyle(height: 1.5));
     }
 
     if (articles.isEmpty) {
-      return Text(tr("history.empty"), style: const TextStyle(height: 1.5));
+      return Text("history_empty".t(), style: const TextStyle(height: 1.5));
     }
 
     DateTime now = DateTime.now();

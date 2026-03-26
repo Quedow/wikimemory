@@ -15,7 +15,7 @@ class ArticleView extends StatelessWidget {
     final Article? currentArticle = article;
 
     if (currentArticle == null) {
-      return Text(tr("today.empty"), style: const TextStyle(height: 1.5));
+      return Text("today_empty".t(), style: const TextStyle(height: 1.5));
     }
 
     return Column(
@@ -51,7 +51,7 @@ class ArticleView extends StatelessWidget {
           FilledButton.tonalIcon(
             onPressed: () => onPressed(currentArticle.articleUrl),
             icon: const Icon(Icons.open_in_new),
-            label: Text(tr("today.open")),
+            label: Text("today_open".t()),
           ),
       ],
     );
