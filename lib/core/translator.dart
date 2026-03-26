@@ -6,7 +6,7 @@ import "package:flutter/services.dart";
 
 class Translator {
   static late Map<String, dynamic> _keys;
-  static String defaultLocalName = "en_US";
+  static String defaultLocalName = "fr_FR";
 
   static Future<void> load() async {
     await initializeDateFormatting(Platform.localeName);
