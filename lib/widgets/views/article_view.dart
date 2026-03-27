@@ -1,5 +1,5 @@
 import "package:flutter/material.dart";
-import "package:wikimemory/core/translator.dart";
+import "package:wikimemory/style/translator.dart";
 import "package:wikimemory/core/functions.dart";
 import "package:wikimemory/models/article.dart";
 import "package:wikimemory/widgets/components/pill.dart";

@@ -26,4 +26,4 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/fr_FR.json
+    - assets/i18n/fr_FR.json

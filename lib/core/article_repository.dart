@@ -3,7 +3,7 @@ import "dart:io";
 
 import "package:http/http.dart" as http;
 import "package:shared_preferences/shared_preferences.dart";
-import "package:wikimemory/core/translator.dart";
+import "package:wikimemory/style/translator.dart";
 import "package:wikimemory/core/functions.dart";
 import "package:wikimemory/models/article.dart";
 

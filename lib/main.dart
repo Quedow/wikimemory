@@ -1,7 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:flutter_localizations/flutter_localizations.dart";
-import "package:wikimemory/core/translator.dart";
+import "package:wikimemory/style/translator.dart";
 import "package:wikimemory/screens/home_screen.dart";
 import "package:wikimemory/style/theme.dart";
 

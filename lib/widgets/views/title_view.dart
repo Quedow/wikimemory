@@ -1,5 +1,5 @@
 import "package:flutter/material.dart";
-import "package:wikimemory/core/translator.dart";
+import "package:wikimemory/style/translator.dart";
 
 class TitleView extends StatelessWidget {
   final int articleCount;

@@ -2,7 +2,7 @@ import "dart:math" as math;
 
 import "package:flutter/material.dart";
 import "package:wikimemory/core/functions.dart";
-import "package:wikimemory/core/translator.dart";
+import "package:wikimemory/style/translator.dart";
 import "package:wikimemory/models/article.dart";
 
 class HistoryView extends StatelessWidget {

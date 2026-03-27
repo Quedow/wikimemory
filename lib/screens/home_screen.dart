@@ -1,7 +1,7 @@
 import "package:flutter/material.dart";
 import "package:file_picker/file_picker.dart";
 import "package:url_launcher/url_launcher.dart";
-import "package:wikimemory/core/translator.dart";
+import "package:wikimemory/style/translator.dart";
 import "package:wikimemory/core/functions.dart";
 import "package:wikimemory/core/article_repository.dart";
 import "package:wikimemory/models/article.dart";

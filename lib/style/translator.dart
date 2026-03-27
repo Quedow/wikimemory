@@ -13,9 +13,9 @@ class Translator {
 
     String jsonString;
     try {
-      jsonString = await rootBundle.loadString("assets/${Platform.localeName}.json");
+      jsonString = await rootBundle.loadString("assets/i18n/${Platform.localeName}.json");
     } catch (e) {
-      jsonString = await rootBundle.loadString("assets/$defaultLocalName.json");
+      jsonString = await rootBundle.loadString("assets/i18n/$defaultLocalName.json");
     }
     _keys = json.decode(jsonString);
   }
