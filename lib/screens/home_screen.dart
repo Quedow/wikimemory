@@ -167,7 +167,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       CustomCard(title: "daily_title".t(), child: ArticleView(article: _dailyArticle, onPressed: _openArticle)),
                       CustomCard(
                         title: "quiz_title".t(),
-                        trailing: Text("${_quizExcludes.length}/${_articles.length - 1}"),
+                        trailing: _articles.length > 1 ? Text("${_quizExcludes.length}/${_articles.length - 1}") : null,
                         child: QuizView(
                           article: _quizArticle,
                           controller: _answerController,
