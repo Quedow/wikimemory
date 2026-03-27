@@ -39,8 +39,16 @@ class ArticleRepository {
     final Set<DateTime> keys = <DateTime>{for (final Article article in articles) dateOnly(article.dateKey)};
     final DateTime today = dateOnly(DateTime.now());
 
-    final DateTime? latestDate = articles.isEmpty ? null : dateOnly(articles.first.dateKey);
+    DateTime? latestDate;
+    for (final Article article in articles) {
+      final DateTime articleDate = dateOnly(article.dateKey);
+      if (latestDate == null || articleDate.isAfter(latestDate)) {
+        latestDate = articleDate;
+      }
+    }
+  
     DateTime target = latestDate ?? today;
+    bool hasChanges = false;
     if (latestDate != null) {
       target = latestDate.add(const Duration(days: 1));
     }
@@ -52,9 +60,11 @@ class ArticleRepository {
       if (!keys.contains(key)) {
         updated.add(await _fetchRandomArticle(target));
         keys.add(key);
+        hasChanges = true;
       }
       target = target.add(const Duration(days: 1));
     }
+    if (!hasChanges) return articles;
     return _saveArticles(updated);
   }
 

@@ -92,13 +92,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Article? _pickQuizArticle() {
     final DateTime today = DateTime.now();
-    final List<Article> candidates = _articles
-      .where((Article article) => !isAtSameMomentAs(article.dateKey, today) && !_quizExcludes.contains(article.dateKey))
-      .toList();
-
-    if (candidates.isEmpty) return null;
-
-    return candidates.last;
+    for (int index = _articles.length - 1; index >= 0; index--) {
+      final Article article = _articles[index];
+      if (!isAtSameMomentAs(article.dateKey, today) && !_quizExcludes.contains(article.dateKey)) {
+        return article;
+      }
+    }
+    return null;
   }
 
   void _checkAnswer() {
