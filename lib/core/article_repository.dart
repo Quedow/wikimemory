@@ -50,7 +50,7 @@ class ArticleRepository {
     DateTime target = latestDate ?? today;
     bool hasChanges = false;
     if (latestDate != null) {
-      target = latestDate.add(const Duration(days: 1));
+      target =  DateTime(latestDate.year, latestDate.month, latestDate.day + 1);
     }
 
     final List<Article> updated = <Article>[...articles];
@@ -132,7 +132,7 @@ class ArticleRepository {
     final List<Map<String, dynamic>> jsonList = articles.map((Article article) => article.toJson()).toList();
     final String jsonString = jsonEncode(jsonList);
 
-    final File file = File("$path/wikimemory_backup.json");
+    final File file = File("$path/wikimemory_backup_${getBackupDate()}.json");
     await file.writeAsString(jsonString);
   }
 

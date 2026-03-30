@@ -9,6 +9,8 @@ String formateDate(DateTime date) => _dateFormatter.format(date);
 
 String formateDateKey(DateTime date) => _dateKeyFormatter.format(date);
 
+String getBackupDate() => DateFormat("dd-MM-yyyy_HH-mm-ss").format(DateTime.now());
+
 bool isAtSameMomentAs(DateTime left, DateTime right) => left.year == right.year && left.month == right.month && left.day == right.day;
 
 DateTime dateOnly(DateTime date) => DateTime(date.year, date.month, date.day);
