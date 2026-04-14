@@ -40,11 +40,15 @@ class QuizView extends StatelessWidget {
           spacing: 12,
           runSpacing: 12,
           children: <Widget>[
-            FilledButton(onPressed: onCheck, child: Text("quiz_check".t())),
-            if (!showAnswer)
-              OutlinedButton(onPressed: onReveal, child: Text("quiz_reveal".t())),
-            if (showAnswer)
-              TextButton(onPressed: onNext, child: Text("quiz_next".t())),
+            ...(!showAnswer
+              ? <Widget>[
+                  FilledButton(onPressed: onCheck, child: Text("quiz_check".t())),
+                  OutlinedButton(onPressed: onReveal, child: Text("quiz_reveal".t())),
+                ]
+              : <Widget>[
+                  FilledButton(onPressed: onNext, child: Text("quiz_next".t())),
+                ]
+              ),
           ],
         ),
         if (feedback != null)

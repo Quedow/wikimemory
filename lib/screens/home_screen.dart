@@ -102,15 +102,21 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _checkAnswer() {
-    final Article? quizArticle = _quizArticle;
     final String answer = _answerController.text.trim();
+    if (answer.isEmpty) return;
 
-    if (quizArticle == null || answer.isEmpty) return;
+    Article? answerArticle;
+    for (Article article in _articles) {
+      if (!_quizExcludes.contains(article.dateKey) && normalize(article.title) == normalize(answer)) {
+        answerArticle = article;
+        break;
+      }
+    }
 
-    final bool isCorrect = normalize(answer) == normalize(quizArticle.title);
-
+    final bool isCorrect = answerArticle != null;
     if (isCorrect) {
-      _quizExcludes.add(quizArticle.dateKey);
+      _quizArticle = answerArticle;
+      _quizExcludes.add(answerArticle.dateKey);
     }
 
     setState(() {
