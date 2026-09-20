@@ -38,31 +38,12 @@ class ArticleRepository {
 
     final Set<DateTime> keys = <DateTime>{for (final Article article in articles) dateOnly(article.dateKey)};
     final DateTime today = dateOnly(DateTime.now());
-
-    DateTime? latestDate;
-    for (final Article article in articles) {
-      final DateTime articleDate = dateOnly(article.dateKey);
-      if (latestDate == null || articleDate.isAfter(latestDate)) {
-        latestDate = articleDate;
-      }
-    }
-  
-    DateTime target = latestDate ?? today;
     bool hasChanges = false;
-    if (latestDate != null) {
-      target =  DateTime(latestDate.year, latestDate.month, latestDate.day + 1);
-    }
 
     final List<Article> updated = <Article>[...articles];
-    while (!target.isAfter(today)) {
-      final DateTime key = dateOnly(target);
-
-      if (!keys.contains(key)) {
-        updated.add(await _fetchRandomArticle(target));
-        keys.add(key);
-        hasChanges = true;
-      }
-      target = target.add(const Duration(days: 1));
+    if (!keys.contains(today)) {
+      updated.add(await _fetchRandomArticle(today));
+      hasChanges = true;
     }
     if (!hasChanges) return articles;
     return _saveArticles(updated);
